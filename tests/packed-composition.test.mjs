@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const packageRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const registryRoot=path.resolve(packageRoot,"../pi-capability-registry");
+const npm="npm";
+function pack(root,destination){const output=execFileSync(npm,["pack","--pack-destination",destination],{cwd:root,encoding:"utf8",shell:process.platform==="win32"}).trim().split(/\r?\n/).at(-1);return path.join(destination,output);}
+test("packed reader composes with an owner at an arbitrary installation path",{timeout:120000},async()=>{const neutral=await mkdtemp(path.join(os.tmpdir(),"packed-reference-"));try{await writeFile(path.join(neutral,"package.json"),'{"name":"neutral","private":true,"type":"module"}');const registryTar=pack(registryRoot,neutral);const readerTar=pack(packageRoot,neutral);execFileSync(npm,["install","--ignore-scripts","--legacy-peer-deps",registryTar,readerTar],{cwd:neutral,stdio:"pipe",shell:process.platform==="win32"});const owner=path.join(neutral,"synthetic-owner");await mkdir(path.join(owner,"references"),{recursive:true});await writeFile(path.join(owner,"package.json"),'{"name":"@fixture/packed-owner","version":"1.0.0"}');await writeFile(path.join(owner,"references","guide.md"),"packed guidance");const script=`import {registerPackageReferenceOwnerV1,packageReferenceOwnersV1,readRegisteredReference} from '@aefree/pi-package-references'; const scope={}; await registerPackageReferenceOwnerV1(scope,{contractVersion:1,packageName:'@fixture/packed-owner',packageVersion:'1.0.0',packageRoot:${JSON.stringify(owner)},registeredBy:'extensions/index.ts',publicMounts:[{prefix:'references/',directory:'references',extensions:['.md']}]}); const result=await readRegisteredReference(packageReferenceOwnersV1(scope),'@fixture/packed-owner','references/guide.md'); console.log(JSON.stringify(result));`;const result=JSON.parse(execFileSync(process.execPath,["--input-type=module","--eval",script],{cwd:neutral,encoding:"utf8"}));assert.equal(result.text,"packed guidance");assert.equal(JSON.stringify(result).includes(neutral.replaceAll("\\","/")),false);}finally{await rm(neutral,{recursive:true,force:true});}});
