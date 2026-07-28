@@ -2,6 +2,16 @@
 
 `@aefree/pi-package-references` provides the single `read_package_reference` Pi tool for bounded text owned by independently installed packages.
 
+## Installation
+
+Install it in the package that owns the public reference files:
+
+```sh
+npm install @aefree/pi-package-references
+```
+
+The package has a normal runtime dependency on `@aefree/pi-capability-registry`; npm resolves it transitively once that prerequisite is publicly available.
+
 ## Use it from an owner package
 
 1. Add `@aefree/pi-package-references` as a normal runtime dependency of the package that owns the reference files.

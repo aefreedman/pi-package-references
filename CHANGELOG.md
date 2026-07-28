@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-07-28
 
 - Added the canonical bounded reader, strict public mounts, session-scoped owner lifecycle, sanitized failures, and packed-composition coverage.
+- Documented installation and the transitive capability-registry prerequisite for consumer installs.
+- Added canonical GitHub metadata and configured the eventual scoped npm release for public access.
 - Documented an end-to-end owner-package registration, activation, and exact-read workflow.

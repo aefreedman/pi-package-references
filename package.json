@@ -1,13 +1,23 @@
 {
   "name": "@aefree/pi-package-references",
   "version": "0.1.0",
-  "private": true,
   "description": "Bounded package-relative public reference reader for independently installed Pi packages.",
   "type": "module",
   "sideEffects": [
     "./extensions/index.ts"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aefreedman/pi-package-references.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aefreedman/pi-package-references/issues"
+  },
+  "homepage": "https://github.com/aefreedman/pi-package-references#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "pi-package",
     "references",
@@ -44,6 +54,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
     "test": "npm run build && node --test tests/*.test.mjs",
     "pack:check": "npm pack --dry-run"
   },
