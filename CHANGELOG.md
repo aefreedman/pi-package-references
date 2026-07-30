@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Updated the Pi development baseline to 0.83.0 and TypeBox to 1.3.8.
+
 ## 0.1.0 - 2026-07-28
 
 - Added the canonical bounded reader, strict public mounts, session-scoped owner lifecycle, sanitized failures, and packed-composition coverage.
