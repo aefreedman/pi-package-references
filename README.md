@@ -19,7 +19,7 @@ The package has a normal runtime dependency on `@aefree/pi-capability-registry`;
 3. During each `session_start`, register only the directory prefixes the owner intends to publish. During the matching `session_shutdown`, unregister that registration.
 4. In prompts or agents, call the tool with an exact package name and public path. Do not use project-relative file reads as a substitute.
 
-For example, an extension whose package contains `references/review/delivery-policy.md` can register that directory as follows:
+For example, `@example/review-policy`, an extension package containing `references/review/delivery-policy.md`, can register that directory as follows:
 
 ```ts
 import { readFileSync } from "node:fs";
@@ -70,7 +70,7 @@ export default function registerOwner(pi: ExtensionAPI): void {
 A prompt or agent then reads an exact package-qualified reference:
 
 ```json
-{"packageName":"@aefree/pi-workflow","path":"references/compound/guidance.md"}
+{"packageName":"@example/review-policy","path":"references/review/delivery-policy.md"}
 ```
 
 The result is tool output, so callers should handle a failed read explicitly: state that mandatory guidance is unavailable and do not claim to have applied unread guidance.
