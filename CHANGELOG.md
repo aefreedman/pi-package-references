@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Updated Pi development dependencies and validation baseline to 0.86.1.
+
 - Documented neutral owner and review-policy examples without coupling the reader documentation or normalization fixture to `pi-workflow`.
 - Updated the Pi development baseline to 0.83.0 and TypeBox to 1.3.8.
 
