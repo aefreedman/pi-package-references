@@ -1,6 +1,6 @@
 {
   "name": "@aefree/pi-package-references",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bounded package-relative public reference reader for independently installed Pi packages.",
   "type": "module",
   "sideEffects": [
