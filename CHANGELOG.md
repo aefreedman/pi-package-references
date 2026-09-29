@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Align development and deterministic validation with Pi 0.99.1.
+
 ## 0.1.1 - 2026-09-20
 
 ### Changed
