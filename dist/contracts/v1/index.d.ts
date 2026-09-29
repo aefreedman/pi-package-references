@@ -39,4 +39,3 @@ export declare class PackageReferenceError extends Error {
     readonly code: PackageReferenceErrorCode;
     constructor(code: PackageReferenceErrorCode, message: string);
 }
-//# sourceMappingURL=index.d.ts.map

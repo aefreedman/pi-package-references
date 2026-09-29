@@ -39,10 +39,7 @@
   },
   "files": [
     "dist",
-    "src",
     "extensions",
-    "fixtures",
-    "evals",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

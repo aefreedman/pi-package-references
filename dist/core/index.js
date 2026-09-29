@@ -107,4 +107,3 @@ export async function readRegisteredReference(registrations, packageName, public
         await handle?.close();
     }
 }
-//# sourceMappingURL=index.js.map

@@ -67,4 +67,3 @@ export function packageReferenceOwnersV1(scope) {
     return registry.snapshotCompatible(scope);
 }
 export function unregisterPackageReferenceOwnerV1(token) { return registry.unregister(token); }
-//# sourceMappingURL=v1.js.map

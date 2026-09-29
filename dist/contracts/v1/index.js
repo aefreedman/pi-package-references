@@ -10,4 +10,3 @@ export class PackageReferenceError extends Error {
         this.name = "PackageReferenceError";
     }
 }
-//# sourceMappingURL=index.js.map

@@ -1,19 +1,15 @@
 # Changelog
 
-## Unreleased
-
-- Pin TypeScript 7.0.2; align direct Node types with the runtime floor; require Node >=22.19.0 for the Pi runtime.
-
-- Align development and deterministic validation with Pi 0.99.1.
-
-## 0.1.1 - 2026-09-20
+## 0.1.1 - 2026-09-29
 
 ### Changed
 
-- Updated Pi development dependencies and validation baseline to 0.86.1.
-
-- Documented neutral owner and review-policy examples without coupling the reader documentation or normalization fixture to `pi-workflow`.
-- Updated the Pi development baseline to 0.83.0 and TypeBox to 1.3.8.
+- Align development and deterministic validation with Pi 0.99.1 and TypeBox 1.3.8.
+- Pin TypeScript 7.0.2, align direct Node types with the runtime floor, and require Node >=22.19.0 for the Pi runtime.
+- Document neutral owner and review-policy examples without coupling reader documentation or normalization fixtures to `pi-workflow`.
+- Replace obsolete Configurator activation advice with explicit Pi package installation and extension activation instructions.
+- Ship compiled runtime code, public declarations, and the Pi entry point without duplicate authored source, source maps, or repository-only fixture/eval allowlist entries.
+- Validate packed consumers against the public capability-registry dependency rather than a sibling checkout.
 
 ## 0.1.0 - 2026-07-28
 

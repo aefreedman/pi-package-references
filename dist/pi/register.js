@@ -11,4 +11,3 @@ export default function registerPackageReferenceReader(pi) { pi.registerTool({ n
             throw new Error(`${error.code}: ${error.message}`);
         throw error;
     } } }); }
-//# sourceMappingURL=register.js.map

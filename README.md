@@ -10,7 +10,7 @@ Install it in the package that owns the public reference files:
 npm install @aefree/pi-package-references
 ```
 
-The package has a normal runtime dependency on `@aefree/pi-capability-registry`; npm resolves it transitively once that prerequisite is publicly available.
+The package has a normal runtime dependency on `@aefree/pi-capability-registry`; npm resolves that publicly available prerequisite transitively.
 
 ## Use it from an owner package
 
@@ -79,4 +79,6 @@ Paths are normalized POSIX-relative, mounts and extensions are explicit, reads a
 
 This is a correctness boundary for trusted installed packages, not a filesystem sandbox. On Windows Node runtimes without `O_NOFOLLOW`, guarantees are canonical containment plus post-open identity/change detection; adversarial race prevention is not claimed.
 
-The reader must be installed and active as a Pi resource package in addition to any owner package's code dependency. `pi-configurator` selects it transitively for declared owners and preserves explicit disable/filter intent until the user approves a settings repair.
+The reader must be installed and active as a Pi resource package in addition to any owner package's code dependency. Activate it explicitly with `pi install npm:@aefree/pi-package-references`, and install/activate the owner package separately. A code dependency alone does not activate Pi extensions. If package resources are filtered in Pi settings, ensure this package's `extensions/index.ts` and the owner's extension are enabled, then start a new Pi session.
+
+The supported validation baseline is Pi 0.99.1 on Node.js >=22.19.0. The npm artifact contains compiled runtime code, public declarations, and the Pi entry point; authored source, source maps, tests, fixtures, and evals remain repository-only. Build and test scripts are maintainer commands for a repository checkout, not consumer installation steps.
