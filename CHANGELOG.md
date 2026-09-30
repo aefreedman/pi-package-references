@@ -10,6 +10,7 @@
 - Replace obsolete Configurator activation advice with explicit Pi package installation and extension activation instructions.
 - Ship compiled runtime code, public declarations, and the Pi entry point without duplicate authored source, source maps, or repository-only fixture/eval allowlist entries.
 - Validate packed consumers against the public capability-registry dependency rather than a sibling checkout.
+- Publish stable GitHub releases through npm trusted publishing with provenance, exact tag/source identity checks, and safe existing-version reconciliation.
 
 ## 0.1.0 - 2026-07-28
 
