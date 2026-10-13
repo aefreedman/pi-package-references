@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+## 0.1.2 - 2026-10-13
+
+- Refresh exact Pi development dependencies and reproducible lockfiles to 1.2.0; keep runtime peers unchanged.
+
 ## 0.1.1 - 2026-09-29
 
 ### Changed
