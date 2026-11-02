@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Refresh exact Pi validation dependencies and lockfile to 1.5.0 without changing optional host peer contracts.
+- Verify built and independently installed packed extensions through the real Pi host, including argument coercion, schema rejection, public-path guards, and shared owner-provider identity.
+
 ## 0.1.2 - 2026-10-13
 
 - Refresh exact Pi development dependencies and reproducible lockfiles to 1.2.0; keep runtime peers unchanged.
